@@ -43,8 +43,8 @@ jobs:
       - name: 顯示會變動的內容
         if: always()
         run: |
-          git diff --stat -- '*.html'
-          git diff -- '*.html' | head -400
+          git diff --stat -- ':(glob)*.html'
+          git diff -- ':(glob)*.html' | head -400
 
   # 排程或手動執行：更新並提交到 main
   update:
@@ -68,13 +68,13 @@ jobs:
         run: node tools/snapshot/snapshot.mjs .
       - name: 提交變動
         run: |
-          if git diff --quiet -- '*.html'; then
+          if git diff --quiet -- ':(glob)*.html'; then
             echo "內容沒有變動，不需要提交。"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- '*.html'
+          git add -- ':(glob)*.html'
           git commit -m "自動更新：靜態快照（給搜尋引擎與 AI 讀）"
           git push
       - name: 回報讀取失敗
