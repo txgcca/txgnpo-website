@@ -873,19 +873,19 @@ footer { background: var(--navy-d); padding: 28px 40px; display: flex; align-ite
 <!-- STATS BAR（排序：自訓週數 → 活動場次 → 累積參與人次 → 媒體採訪報導）-->
 <div class="stats-bar" id="about">
   <div class="stat-item">
-    <div class="stat-num"><span class="counter skeleton" id="stat-1-num">⬜</span><span class="stat-unit"> 週</span></div>
+    <div class="stat-num"><span class="counter skeleton" id="stat-1-num"><!--snapshot:#stat-1-num:number-->⬜<!--/snapshot--></span><span class="stat-unit"> 週</span></div>
     <div class="stat-label" data-field="stat_1_label">自訓</div>
   </div>
   <div class="stat-item">
-    <div class="stat-num"><span class="counter skeleton" id="stat-2-num">⬜</span><span class="stat-unit stat-plus">+</span></div>
+    <div class="stat-num"><span class="counter skeleton" id="stat-2-num"><!--snapshot:#stat-2-num:number-->⬜<!--/snapshot--></span><span class="stat-unit stat-plus">+</span></div>
     <div class="stat-label" data-field="stat_2_label">活動場次</div>
   </div>
   <div class="stat-item">
-    <div class="stat-num"><span class="counter skeleton" id="stat-3-num">⬜</span><span class="stat-unit"> 人次</span></div>
+    <div class="stat-num"><span class="counter skeleton" id="stat-3-num"><!--snapshot:#stat-3-num:number-->⬜<!--/snapshot--></span><span class="stat-unit"> 人次</span></div>
     <div class="stat-label" data-field="stat_3_label">累積參與人次</div>
   </div>
   <div class="stat-item">
-    <div class="stat-num"><span class="counter skeleton" id="stat-4-num">⬜</span><span class="stat-unit stat-plus">+</span></div>
+    <div class="stat-num"><span class="counter skeleton" id="stat-4-num"><!--snapshot:#stat-4-num:number-->⬜<!--/snapshot--></span><span class="stat-unit stat-plus">+</span></div>
     <div class="stat-label" data-field="stat_4_label">媒體採訪報導</div>
   </div>
 </div>
@@ -960,9 +960,9 @@ footer { background: var(--navy-d); padding: 28px 40px; display: flex; align-ite
     </div>
     <a class="tl-more" href="past-activities.html">完整大事紀 →</a>
   </div>
-  <div class="tl-scroll" id="tl-scroll">
+  <div class="tl-scroll" id="tl-scroll"><!--snapshot:#tl-scroll-->
     <!-- 由 JS 從大事記 sheet 動態渲染 -->
-  </div>
+  <!--/snapshot--></div>
 </section>
 
 <!-- FOOTER CTA（Sheet 驅動） -->

@@ -1,0 +1,84 @@
+# 靜態快照：把 Sheet 的清單內容抄進 HTML，讓不執行程式的搜尋引擎與 AI 爬蟲也讀得到
+# 說明見 tools/snapshot/snapshot.mjs
+#
+# - 每月 1 日、15 日 台灣時間 09:00 自動執行
+# - 也可以到 GitHub → Actions → 「更新靜態快照」→「Run workflow」手動執行
+# - 只讀正式 Sheet 已發布的內容；內容沒變就不會產生任何提交
+# - 注意：repo 連續 60 天沒有任何更新時，GitHub 會自動暫停排程並寄信通知，到 Actions 頁面按「Enable workflow」即可恢復
+name: 更新靜態快照
+
+on:
+  schedule:
+    - cron: '0 1 1,15 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/snapshot/**'
+      - '.github/workflows/snapshot.yml'
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # 修改這個工具的 PR：只試跑、顯示會改什麼，不提交
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 安裝瀏覽器
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 試跑快照
+        run: node tools/snapshot/snapshot.mjs .
+      - name: 顯示會變動的內容
+        if: always()
+        run: |
+          git diff --stat -- '*.html'
+          git diff -- '*.html' | head -400
+
+  # 排程或手動執行：更新並提交到 main
+  update:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: 安裝瀏覽器
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: 產生快照
+        id: snap
+        continue-on-error: true
+        run: node tools/snapshot/snapshot.mjs .
+      - name: 提交變動
+        run: |
+          if git diff --quiet -- '*.html'; then
+            echo "內容沒有變動，不需要提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          git commit -m "自動更新：靜態快照（給搜尋引擎與 AI 讀）"
+          git push
+      - name: 回報讀取失敗
+        if: steps.snap.outcome == 'failure'
+        run: |
+          echo "::error::部分頁面讀取 Sheet 失敗，那些頁面保留上次的內容。請看「產生快照」步驟的紀錄。"
+          exit 1
