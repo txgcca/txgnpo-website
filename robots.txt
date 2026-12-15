@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# 預覽網址（?preview=1）顯示的是草稿，不讓搜尋引擎收錄；成員照常可以打開預覽
+Disallow: /*?preview=
+Disallow: /*&preview=
 
 Sitemap: https://www.txgcca.org.tw/sitemap.xml

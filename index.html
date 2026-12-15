@@ -761,6 +761,31 @@ footer { background: var(--navy-d); padding: 28px 40px; display: flex; align-ite
 .fade-in.show { opacity: 1; transform: none; }
 </style>
 
+<!-- ★ 結構化資料：給搜尋引擎和 AI 看的「協會名片」，訪客看不到。
+     只放官網上已公開的協會資訊。社群網址若在 Sheet 更換，這裡的 sameAs 也要一起改。 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "@id": "https://www.txgcca.org.tw/#organization",
+  "name": "社團法人臺中市韌民協會",
+  "alternateName": ["臺中市韌民協會", "臺中韌民", "Taichung City Citizen Corps Association", "TXGCCA"],
+  "url": "https://www.txgcca.org.tw/",
+  "logo": "https://www.txgcca.org.tw/logo.png",
+  "image": "https://www.txgcca.org.tw/og-image.png",
+  "email": "info@txgcca.org.tw",
+  "foundingDate": "2023",
+  "description": "臺中在地民間防災團體，推廣防災、救護技能與自救互助理念，培訓韌性公民。2023 年起每週於臺中中央公園自主訓練，提供 8 週自訓入門班與 BLS 證照班、防災工作坊等主題課程，並與企業、學校、社區合作推廣防災教育。",
+  "areaServed": { "@type": "City", "name": "臺中市" },
+  "knowsAbout": ["自救互助", "防災救護", "基礎救護", "防災教育", "社區防災推廣", "民防"],
+  "identifier": "中市社團字第1130158795號",
+  "sameAs": [
+    "https://www.facebook.com/txgcca",
+    "https://www.threads.com/@txgcca",
+    "https://www.plurk.com/TXGcca"
+  ]
+}
+</script>
 </head>
 <body>
 
