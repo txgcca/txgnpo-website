@@ -489,6 +489,31 @@ footer { background: var(--navy-d); padding: 28px 40px; display: flex; align-ite
 @keyframes spin{to{transform:rotate(360deg);}}
 
 </style>
+<!-- ★ 結構化資料：課程資訊，給搜尋引擎和 AI 看，訪客看不到。只放本頁已公開的內容。 -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "8 週自訓入門班",
+    "description": "帶你從零開始建立基礎救護與防災應變能力，不需要任何背景。於臺中中央公園上課，每梯 8 週，一年 2–3 梯次。",
+    "url": "https://www.txgcca.org.tw/training.html",
+    "inLanguage": "zh-TW",
+    "provider": { "@type": "NGO", "@id": "https://www.txgcca.org.tw/#organization", "name": "社團法人臺中市韌民協會", "url": "https://www.txgcca.org.tw/" },
+    "offers": { "@type": "Offer", "url": "https://txgcca-org.oen.tw" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "主題課程：BLS 證照班、防災工作坊",
+    "description": "不定期推出的多元主題課程，由專業講師帶領，深入不同面向的救護與防災知識。",
+    "url": "https://www.txgcca.org.tw/training.html",
+    "inLanguage": "zh-TW",
+    "provider": { "@type": "NGO", "@id": "https://www.txgcca.org.tw/#organization", "name": "社團法人臺中市韌民協會", "url": "https://www.txgcca.org.tw/" },
+    "offers": { "@type": "Offer", "url": "https://txgcca-org.oen.tw" }
+  }
+]
+</script>
 </head>
 <body>
 
