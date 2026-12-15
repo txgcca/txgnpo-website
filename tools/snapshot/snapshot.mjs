@@ -84,14 +84,16 @@ for (const name of PAGES) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'zh-TW' });
   const page = await context.newPage();
   let sheetFailed = false;
-  /* Google 發布的 CSV 會先轉址（3xx）到 googleusercontent.com，轉址不算失敗；只有 4xx／5xx 或連線失敗才算 */
+  /* 只看 Sheet 的 CSV 請求（含它轉址後的請求）。頁面上其他 Google 圖片載入失敗不影響內容，不算失敗。
+     Google 發布的 CSV 會先轉址（3xx）到 googleusercontent.com，轉址本身也不算失敗。 */
+  const isCsv = req => { for (let r = req; r; r = r.redirectedFrom()) if (/output=csv/.test(r.url())) return true; return false; };
   page.on('response', r => {
-    if (/docs\.google\.com|googleusercontent\.com/.test(r.url()) && r.status() >= 400) {
+    if (isCsv(r.request()) && r.status() >= 400) {
       sheetFailed = true; console.log(`  ${name}：Sheet 回應 ${r.status()}`);
     }
   });
   page.on('requestfailed', r => {
-    if (/docs\.google\.com|googleusercontent\.com/.test(r.url())) {
+    if (isCsv(r)) {
       sheetFailed = true; console.log(`  ${name}：Sheet 連線失敗 ${r.failure()?.errorText || ''}`);
     }
   });
