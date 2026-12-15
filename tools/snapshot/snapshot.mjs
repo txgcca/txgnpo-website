@@ -27,7 +27,6 @@ const ROOT = path.resolve(process.argv[2] || '.');
 const PAGES = ['index.html', 'about.html', 'past-activities.html', 'media.html',
   'contact.html', 'learning-map.html', 'training.html', 'charter.html'];
 const MARKER = /<!--snapshot:#([\w-]+)(?::(\w+))?-->([\s\S]*?)<!--\/snapshot-->/g;
-const SHEET_HOST = 'docs.google.com';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
@@ -85,8 +84,17 @@ for (const name of PAGES) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'zh-TW' });
   const page = await context.newPage();
   let sheetFailed = false;
-  page.on('response', r => { if (r.url().includes(SHEET_HOST) && !r.ok()) sheetFailed = true; });
-  page.on('requestfailed', r => { if (r.url().includes(SHEET_HOST)) sheetFailed = true; });
+  /* Google 發布的 CSV 會先轉址（3xx）到 googleusercontent.com，轉址不算失敗；只有 4xx／5xx 或連線失敗才算 */
+  page.on('response', r => {
+    if (/docs\.google\.com|googleusercontent\.com/.test(r.url()) && r.status() >= 400) {
+      sheetFailed = true; console.log(`  ${name}：Sheet 回應 ${r.status()}`);
+    }
+  });
+  page.on('requestfailed', r => {
+    if (/docs\.google\.com|googleusercontent\.com/.test(r.url())) {
+      sheetFailed = true; console.log(`  ${name}：Sheet 連線失敗 ${r.failure()?.errorText || ''}`);
+    }
+  });
 
   try {
     await page.goto(base + name, { waitUntil: 'networkidle', timeout: 60000 });
